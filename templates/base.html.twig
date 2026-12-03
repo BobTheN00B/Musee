@@ -1,23 +1,31 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-        {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Musée des réussites de l’Humanité{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/museum.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="brand" href="{{ path('app_home') }}">Musée <span>2026</span></a>
+        <ul class="nav-links">
+            <li><a href="{{ path('app_oeuvre_index') }}">Œuvres</a></li>
+            <li><a href="{{ path('app_type_index') }}">Salles</a></li>
+            <li><a href="{{ path('app_artiste_index') }}">Artistes</a></li>
+            <li><a href="{{ path('app_about') }}">À propos</a></li>
+            {% if is_granted('ROLE_ADMIN') %}<li><a href="{{ path('admin_dashboard') }}">Administration</a></li>{% endif %}
+            {% if app.user %}<li><a href="{{ path('app_profile') }}">Profil</a></li><li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+            {% else %}<li><a href="{{ path('app_login') }}">Connexion</a></li>{% endif %}
+        </ul>
+    </nav>
+</header>
+<main id="contenu">
+    {% for label,messages in app.flashes %}{% for message in messages %}<div class="container"><div class="alert alert-{{ label }}" role="status">{{ message }}</div></div>{% endfor %}{% endfor %}
+    {% block body %}{% endblock %}
+</main>
+<footer class="site-footer"><div class="footer-inner"><strong>Musée des réussites de l’Humanité</strong><p>Un voyage ouvert à toutes et tous — de 2006 à 2046.</p></div></footer>
+</body>
 </html>

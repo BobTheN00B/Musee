@@ -1,0 +1,1 @@
+{% extends 'base.html.twig' %}{% block title %}Artiste{% endblock %}{% block body %}<div class="container form-grid"><h1>{{ artiste.id ? 'Modifier' : 'Ajouter' }} un artiste</h1>{{ form_start(form) }}{{ form_widget(form) }}<button class="btn">Enregistrer</button>{{ form_end(form) }}</div>{% endblock %}
