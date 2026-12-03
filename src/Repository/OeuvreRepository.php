@@ -14,7 +14,7 @@ class OeuvreRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Oeuvre::class);
-    }
+   }
 
 //    /**
 //     * @return Oeuvre[] Returns an array of Oeuvre objects
@@ -40,4 +40,33 @@ class OeuvreRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    public function search(?string $query, ?int $typeId, int $limit = 0): array
+    {
+        $qb = $this->createQueryBuilder('o')
+            ->leftJoin('o.TypeOeuvre', 't')->addSelect('t')
+            ->leftJoin('o.artistes', 'a')->addSelect('a')
+            ->andWhere('o.existe = :exists')->setParameter('exists', true)
+            ->orderBy('o.date_publication', 'DESC');
+
+        if ($query) {
+            $qb->andWhere('LOWER(o.nom) LIKE :query')
+                ->setParameter('query', '%' . strtolower($query) . '%');
+        }
+        if ($typeId) {
+            $qb->andWhere('t.id = :typeId')->setParameter('typeId', $typeId);
+        }
+        if ($limit > 0) {
+            $qb->setMaxResults($limit);
+        }
+        return $qb->getQuery()->getResult();
+    }
+
+    public function findRandom(): ?Oeuvre
+    {
+        $items = $this->createQueryBuilder('o')
+            ->andWhere('o.existe = :exists')->setParameter('exists', true)
+            ->getQuery()->getResult();
+        return $items ? $items[array_rand($items)] : null;
+    }
 }
