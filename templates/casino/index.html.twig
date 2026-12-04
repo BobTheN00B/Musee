@@ -1,0 +1,196 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Le Casino des inventions{% endblock %}
+
+{% block body %}
+
+<link rel="stylesheet" href="{{ asset('css/casino.css') }}">
+
+<section class="casino container">
+
+    <header class="casino-header">
+        <p class="casino-eyebrow">Voyage 2006 — 2046</p>
+        <h1>Le Casino des inventions</h1>
+        <p>
+            Laissez le hasard vous guider vers les
+            réussites de l'humanité.
+        </p>
+    </header>
+
+    <div class="casino-stats">
+        <div class="casino-stat">
+            <strong>{{ jetons }}</strong>
+            <span>Jetons culturels</span>
+        </div>
+
+        <div class="casino-stat">
+            <strong>{{ collection|length }} / {{ total }}</strong>
+            <span>Inventions découvertes</span>
+        </div>
+    </div>
+
+    <div class="casino-progress">
+        <label for="casino-progress">Votre progression</label>
+
+        <progress
+            id="casino-progress"
+            value="{{ collection|length }}"
+            max="{{ total > 0 ? total : 1 }}">
+        </progress>
+    </div>
+
+    <div class="casino-roulette">
+
+        <div class="casino-pointer" aria-hidden="true"></div>
+
+        <div class="casino-wheel" id="casino-wheel" aria-hidden="true">
+            <span style="--i:0">♠</span>
+            <span style="--i:1">♦</span>
+            <span style="--i:2">♣</span>
+            <span style="--i:3">♥</span>
+            <span style="--i:4">♠</span>
+            <span style="--i:5">♦</span>
+            <span style="--i:6">♣</span>
+            <span style="--i:7">♥</span>
+
+            <div class="casino-wheel-center">✦</div>
+        </div>
+
+    </div>
+
+    <form
+        action="{{ path('app_casino_tirage') }}"
+        method="post"
+        id="casino-form"
+        class="casino-form">
+
+        <input
+            type="hidden"
+            name="_token"
+            value="{{ csrf_token('casino_tirage') }}">
+
+        <label for="casino-type">Choisissez une salle</label>
+
+        <select name="type" id="casino-type">
+            <option value="0">Toutes les salles</option>
+
+            {% for type in types %}
+                <option value="{{ type.id }}">
+                    {{ type.libelle }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label class="casino-motion">
+            <input type="checkbox" id="casino-no-animation">
+            Désactiver les animations
+        </label>
+
+        <button type="submit" class="casino-button">
+            Lancer la roulette
+        </button>
+
+        <p id="casino-status" role="status" aria-live="polite"></p>
+
+    </form>
+
+    {% if resultat %}
+
+        <section class="casino-result" aria-labelledby="casino-result-title">
+
+            <p class="casino-eyebrow">Votre tirage</p>
+
+            <img
+                src="{{ asset('uploads/oeuvres/' ~ (resultat.photo ?: 'placeholder.svg')) }}"
+                alt="{{ resultat.nom }}">
+
+            <h2 id="casino-result-title">{{ resultat.nom }}</h2>
+
+            <p>{{ resultat.description|slice(0, 250) }}…</p>
+
+            <a
+                class="casino-button"
+                href="{{ path('app_oeuvre_show', {id: resultat.id}) }}">
+                Découvrir cette invention
+            </a>
+
+        </section>
+
+    {% endif %}
+
+    <section class="casino-collection">
+
+        <p class="casino-eyebrow">Votre progression</p>
+
+        <h2>Votre collection de cartes</h2>
+
+        <div class="casino-grid">
+
+            {% for carte in cartes %}
+
+                <article class="casino-card">
+
+                    <img
+                        src="{{ asset('uploads/oeuvres/' ~ (carte.photo ?: 'placeholder.svg')) }}"
+                        alt="{{ carte.nom }}"
+                        loading="lazy">
+
+                    <div class="casino-card-content">
+
+                        <p class="casino-eyebrow">
+                            {{ carte.typeOeuvre.libelle }}
+                        </p>
+
+                        <h3>{{ carte.nom }}</h3>
+
+                        <p>{{ carte.datePublication|date('Y') }}</p>
+
+                        <details>
+                            <summary>Retourner la carte</summary>
+
+                            <p>{{ carte.description }}</p>
+
+                            <p>
+                                <strong>Créateurs :</strong>
+
+                                {% for artiste in carte.artistes %}
+                                    {{ artiste.prenom }} {{ artiste.nom }}
+                                    {% if not loop.last %}, {% endif %}
+                                {% else %}
+                                    Collectif anonyme
+                                {% endfor %}
+                            </p>
+
+                            <a href="{{ path('app_oeuvre_show', {id: carte.id}) }}">
+                                Voir la fiche complète
+                            </a>
+                        </details>
+
+                    </div>
+
+                </article>
+
+            {% else %}
+
+                <p>Lancez votre premier tirage pour commencer votre collection.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer class="casino-footer">
+        <p>Aucun argent réel. Aucun pari. Seulement de la culture.</p>
+
+        <a href="{{ path('app_oeuvre_index') }}">
+            Continuer la visite sans jouer
+        </a>
+    </footer>
+
+</section>
+
+<script src="{{ asset('js/casino.js') }}" defer></script>
+
+{% endblock %}

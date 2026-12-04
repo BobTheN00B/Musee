@@ -1,6 +1,119 @@
+
 {% extends 'base.html.twig' %}
-{% block title %}Œuvres — Galerie{% endblock %}
-{% block body %}<div class="container"><p class="eyebrow">Collections permanentes</p><h1>Toutes les œuvres</h1>
-<form class="filters" method="get"><label>Recherche <input type="search" name="q" value="{{ query }}" placeholder="Nom de l’œuvre"></label><label>Salle <select name="type"><option value="">Toutes les salles</option>{% for type in types %}<option value="{{ type.id }}" {% if selectedType == type.id %}selected{% endif %}>{{ type.libelle }}</option>{% endfor %}</select></label><button class="btn" type="submit">Filtrer</button></form>
-<div class="grid">{% for oeuvre in oeuvres %}<article class="card"><img src="{{ asset('uploads/oeuvres/' ~ (oeuvre.photo ?: 'placeholder.svg')) }}" alt="{{ oeuvre.nom }} — représentation illustrée"><div class="card-body"><span class="tag">{{ oeuvre.typeOeuvre.libelle }}</span><h2><a href="{{ path('app_oeuvre_show',{id:oeuvre.id}) }}">{{ oeuvre.nom }}</a></h2><p>{{ oeuvre.description|slice(0,130) }}…</p></div></article>{% else %}<p>Aucune œuvre ne correspond à cette recherche.</p>{% endfor %}</div>
-{% if totalPages > 1 %}<nav class="pagination" aria-label="Pagination">{% for p in 1..totalPages %}{% if p == page %}<span aria-current="page">{{ p }}</span>{% else %}<a href="{{ path('app_oeuvre_index',{q:query,type:selectedType,page:p}) }}">{{ p }}</a>{% endif %}{% endfor %}</nav>{% endif %}</div>{% endblock %}
+
+{% block title %}{{ oeuvre.nom }}{% endblock %}
+
+{% block body %}
+
+<article class="container">
+
+    <div class="show-grid">
+
+        <img
+            src="{{ asset('uploads/oeuvres/' ~ (oeuvre.photo ?: 'placeholder.svg')) }}"
+            alt="{{ oeuvre.nom }} — {{ oeuvre.description|slice(0, 100) }}"
+        >
+
+        <div>
+
+            <p class="eyebrow">
+                {{ oeuvre.datePublication|date('Y') }}
+                ·
+                {{ oeuvre.typeOeuvre.libelle }}
+            </p>
+
+            <h1>{{ oeuvre.nom }}</h1>
+
+            <p>{{ oeuvre.description }}</p>
+
+            <p>
+                <strong>Créateurs :</strong>
+
+                {% for artiste in oeuvre.artistes %}
+                    <a href="{{ path('app_artiste_show', {id: artiste.id}) }}">
+                        {{ artiste.prenom }} {{ artiste.nom }}
+                    </a>
+                {% else %}
+                    Collectif anonyme
+                {% endfor %}
+            </p>
+
+            <p>
+                <strong>Pays :</strong>
+                {{ oeuvre.pays.nom }}
+            </p>
+
+            <p>
+                <strong>Zone :</strong>
+                {{ oeuvre.zone.nom }}
+            </p>
+
+            {% if oeuvre.nom == 'Poumon urbain régénérant' %}
+                <p class="archive-note">
+                    <strong>Journal de visite :</strong>
+                    première visite scolaire consignée le 14 mai 2007.
+                </p>
+            {% endif %}
+
+            {% if oeuvre.nom == 'Bibliothèque des langues' %}
+                <p class="archive-note">
+                    <strong>Registre d’acquisition :</strong>
+                    entrée dans les collections en 2034.
+                </p>
+            {% endif %}
+
+            {% if oeuvre.nom == 'Agora des futurs' %}
+                <p class="archive-note">
+                    <strong>Dernière validation de la notice :</strong>
+                    2043.
+                </p>
+            {% endif %}
+
+            <a class="btn btn-secondary" href="{{ path('app_casino') }}">
+                Découvrir une autre invention avec la roulette
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if linked %}
+
+        <section>
+
+            <h2>Dans la même salle</h2>
+
+            <div class="grid">
+
+                {% for item in linked %}
+
+                    <article class="card">
+
+                        <img
+                            src="{{ asset('uploads/oeuvres/' ~ (item.photo ?: 'placeholder.svg')) }}"
+                            alt="{{ item.nom }}"
+                        >
+
+                        <div class="card-body">
+
+                            <h3>
+                                <a href="{{ path('app_oeuvre_show', {id: item.id}) }}">
+                                    {{ item.nom }}
+                                </a>
+                            </h3>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</article>
+
+{% endblock %}
