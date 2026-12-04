@@ -1,1 +1,10 @@
-{% extends 'base.html.twig' %}{% block title %}Salle{% endblock %}{% block body %}<div class="container form-grid"><h1>{{ type.id ? 'Modifier' : 'Ajouter' }} une salle</h1>{{ form_start(form) }}{{ form_widget(form) }}<button class="btn">Enregistrer</button>{{ form_end(form) }}</div>{% endblock %}
+{% extends 'base.html.twig' %}
+{% block title %}{{ type.id ? 'Modifier' : 'Ajouter' }} une salle{% endblock %}
+{% block body %}
+{% include 'admin/_navbar.html.twig' %}
+<section class="admin-page"><div class="admin-container admin-form-container">
+<a class="admin-back-link" href="{{ path('admin_type_index') }}">← Retour aux salles</a>
+<header class="admin-form-header"><p class="admin-eyebrow">Parcours thématiques</p><h1>{{ type.id ? 'Modifier la salle' : 'Ajouter une salle' }}</h1></header>
+<div class="admin-form-card">{{ form_start(form, {attr:{class:'admin-form'}}) }}<div class="admin-form-grid">{{ form_widget(form) }}</div><div class="admin-form-actions"><button class="admin-primary-btn" type="submit"><span aria-hidden="true">✓</span> Enregistrer</button><a class="admin-secondary-btn" href="{{ path('admin_type_index') }}">Annuler</a></div>{{ form_end(form) }}</div>
+</div></section>
+{% endblock %}

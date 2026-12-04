@@ -1,1 +1,41 @@
-{% extends 'base.html.twig' %}{% block title %}Administration{% endblock %}{% block body %}<div class="container"><p class="eyebrow">Back-office</p><h1>Tableau de bord</h1><p>{{ oeuvreCount }} œuvres · {{ userCount }} comptes</p><div class="grid"><a class="card card-body" href="{{ path('admin_oeuvre_index') }}"><h2>Gérer les œuvres</h2></a><a class="card card-body" href="{{ path('admin_artiste_index') }}"><h2>Gérer les artistes</h2></a><a class="card card-body" href="{{ path('admin_type_index') }}"><h2>Gérer les salles</h2></a><a class="card card-body" href="{{ path('admin_utilisateur_index') }}"><h2>Voir les utilisateurs</h2></a></div></div>{% endblock %}
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration — Tableau de bord{% endblock %}
+
+{% block body %}
+{% include 'admin/_navbar.html.twig' %}
+<section class="admin-page">
+    <div class="admin-container">
+        <header class="admin-header">
+            <div>
+                <p class="admin-eyebrow">Back-office du musée</p>
+                <h1>Tableau de bord</h1>
+                <p>Gérez les contenus et les visites depuis un espace unique.</p>
+            </div>
+            <a class="admin-primary-btn" href="{{ path('app_home') }}"><span aria-hidden="true">↗</span> Voir le site</a>
+        </header>
+
+        <div class="admin-stats">
+            <article class="admin-stat"><span class="admin-stat-icon">◫</span><div><strong>{{ oeuvreCount }}</strong><span>Œuvres</span></div></article>
+            <article class="admin-stat"><span class="admin-stat-icon">◎</span><div><strong>{{ artisteCount }}</strong><span>Articles / créateurs</span></div></article>
+            <article class="admin-stat"><span class="admin-stat-icon">⌂</span><div><strong>{{ typeCount }}</strong><span>Salles thématiques</span></div></article>
+            <article class="admin-stat"><span class="admin-stat-icon">♙</span><div><strong>{{ userCount }}</strong><span>Comptes utilisateurs</span></div></article>
+        </div>
+
+        <div class="admin-management-grid">
+            <a class="admin-management-card" href="{{ path('admin_oeuvre_index') }}">
+                <span class="admin-card-icon">◫</span><div><p>Collection</p><h2>Gérer les œuvres</h2><span>Ajouter, modifier et organiser les pièces.</span></div><span class="admin-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="admin-management-card" href="{{ path('admin_artiste_index') }}">
+                <span class="admin-card-icon">◎</span><div><p>Contenus</p><h2>Gérer les articles</h2><span>Présenter les créateurs et leurs projets.</span></div><span class="admin-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="admin-management-card" href="{{ path('admin_type_index') }}">
+                <span class="admin-card-icon">⌂</span><div><p>Exposition</p><h2>Gérer les salles</h2><span>Créer et configurer les parcours thématiques.</span></div><span class="admin-card-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="admin-management-card" href="{{ path('admin_utilisateur_index') }}">
+                <span class="admin-card-icon">♙</span><div><p>Communauté</p><h2>Voir les utilisateurs</h2><span>Consulter les comptes enregistrés.</span></div><span class="admin-card-arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

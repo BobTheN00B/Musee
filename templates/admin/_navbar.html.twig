@@ -1,0 +1,26 @@
+<nav class="admin-nav" aria-label="Navigation administration">
+    <div class="admin-nav-inner">
+        <a class="admin-brand" href="{{ path('admin_dashboard') }}">
+            <span class="admin-brand-mark" aria-hidden="true">M</span>
+            <span>Administration</span>
+        </a>
+        <div class="admin-nav-links">
+            <a class="{{ app.request.attributes.get('_route') == 'admin_dashboard' ? 'active' }}" href="{{ path('admin_dashboard') }}">
+                <span aria-hidden="true">▦</span> Tableau de bord
+            </a>
+            <a class="{{ app.request.attributes.get('_route') starts with 'admin_oeuvre_' ? 'active' }}" href="{{ path('admin_oeuvre_index') }}">
+                <span aria-hidden="true">◫</span> Œuvres
+            </a>
+            <a class="{{ app.request.attributes.get('_route') starts with 'admin_artiste_' ? 'active' }}" href="{{ path('admin_artiste_index') }}">
+                <span aria-hidden="true">◎</span> Articles
+            </a>
+            <a class="{{ app.request.attributes.get('_route') starts with 'admin_type_' ? 'active' }}" href="{{ path('admin_type_index') }}">
+                <span aria-hidden="true">⌂</span> Salles
+            </a>
+            <a class="{{ app.request.attributes.get('_route') == 'admin_utilisateur_index' ? 'active' }}" href="{{ path('admin_utilisateur_index') }}">
+                <span aria-hidden="true">♙</span> Utilisateurs
+            </a>
+        </div>
+        <a class="admin-view-site" href="{{ path('app_home') }}">Voir le musée <span aria-hidden="true">↗</span></a>
+    </div>
+</nav>

@@ -16,6 +16,7 @@
             <li><a href="{{ path('app_type_index') }}">Salles</a></li>
             <li><a href="{{ path('app_artiste_index') }}">Artistes</a></li>
             <li><a href="{{ path('app_about') }}">À propos</a></li>
+            <li><a href="{{ path('app_litha_expresso') }}">Litha Espresso</a></li>
             <li><a href="{{ path('app_capgemini') }}">Casse-briques</a></li>
             {% if is_granted('ROLE_ADMIN') %}<li><a href="{{ path('admin_dashboard') }}">Administration</a></li>{% endif %}
             {% if app.user %}<li><a href="{{ path('app_profile') }}">Profil</a></li><li><a href="{{ path('app_logout') }}">Déconnexion</a></li>

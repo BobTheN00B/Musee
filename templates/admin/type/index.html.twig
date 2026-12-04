@@ -1,1 +1,9 @@
-{% extends 'base.html.twig' %}{% block title %}Admin — Salles{% endblock %}{% block body %}<div class="container"><h1>Salles thématiques</h1><p><a class="btn" href="{{ path('admin_type_new') }}">Ajouter</a></p><div class="table-wrap"><table><thead><tr><th>Nom</th><th>Actions</th></tr></thead><tbody>{% for type in types %}<tr><td>{{ type.libelle }}</td><td><a href="{{ path('admin_type_edit',{id:type.id}) }}">Modifier</a><form style="display:inline" method="post" action="{{ path('admin_type_delete',{id:type.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('delete-type-'~type.id) }}"><button class="btn btn-danger">Supprimer</button></form></td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}
+{% extends 'base.html.twig' %}
+{% block title %}Admin — Salles{% endblock %}
+{% block body %}
+{% include 'admin/_navbar.html.twig' %}
+<section class="admin-page"><div class="admin-container">
+<header class="admin-header"><div><p class="admin-eyebrow">Parcours thématiques</p><h1>Salles</h1><p>Organisez les œuvres selon les grandes thématiques.</p></div><a class="admin-primary-btn" href="{{ path('admin_type_new') }}"><span aria-hidden="true">＋</span> Nouvelle salle</a></header>
+<div class="admin-table-card"><div class="admin-table-toolbar"><strong>{{ types|length }} salle{{ types|length > 1 ? 's' }}</strong></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Nom de la salle</th><th class="actions-column">Actions</th></tr></thead><tbody>{% for type in types %}<tr><td><strong>{{ type.libelle }}</strong></td><td><div class="admin-row-actions"><a class="admin-action-btn" href="{{ path('admin_type_edit',{id:type.id}) }}">Modifier</a><form method="post" action="{{ path('admin_type_delete',{id:type.id}) }}" onsubmit="return confirm('Supprimer cette salle ?')"><input type="hidden" name="_token" value="{{ csrf_token('delete-type-'~type.id) }}"><button class="admin-action-btn danger" type="submit">Supprimer</button></form></div></td></tr>{% else %}<tr><td colspan="2"><div class="admin-empty">Aucune salle enregistrée.</div></td></tr>{% endfor %}</tbody></table></div></div>
+</div></section>
+{% endblock %}

@@ -1,0 +1,28 @@
+
+{
+  "name": "litha-espresso",
+  "version": "1.0.0",
+  "description": "Un composant de chargement animé représentant une machine à café pour transformer l'attente en pause-café.",
+  "main": "public/js/litha-espresso.js",
+  "browser": "public/js/litha-espresso.js",
+  "files": [
+    "public/js/litha-espresso.js",
+    "public/css/litha-espresso.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"Aucun test configuré pour le moment\""
+  },
+  "keywords": [
+    "litha",
+    "espresso",
+    "loader",
+    "loading",
+    "coffee",
+    "modal",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ user.id ? 'Modifier' : 'Créer' }} un utilisateur{% endblock %}
+
+{% block body %}
+{% include 'admin/_navbar.html.twig' %}
+<section class="admin-page">
+    <div class="admin-container admin-form-container">
+        <a class="admin-back-link" href="{{ path('admin_utilisateur_index') }}">← Retour aux utilisateurs</a>
+        <header class="admin-form-header">
+            <p class="admin-eyebrow">Gestion des comptes</p>
+            <h1>{{ user.id ? 'Modifier l’utilisateur' : 'Créer un utilisateur' }}</h1>
+        </header>
+        <div class="admin-form-card">
+            {{ form_start(form, {attr: {class: 'admin-form'}}) }}
+                <div class="admin-form-grid">
+                    {{ form_widget(form) }}
+                </div>
+                {% if user.id %}<p class="admin-password-help">Laissez les champs du mot de passe vides pour conserver le mot de passe actuel.</p>{% endif %}
+                <div class="admin-form-actions">
+                    <button class="admin-primary-btn" type="submit"><span aria-hidden="true">✓</span> {{ user.id ? 'Mettre à jour' : 'Créer le compte' }}</button>
+                    <a class="admin-secondary-btn" href="{{ path('admin_utilisateur_index') }}">Annuler</a>
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</section>
+{% endblock %}
