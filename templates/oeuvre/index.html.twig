@@ -1,106 +1,118 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ oeuvre.nom }}{% endblock %}
+{% block title %}Nos œuvres{% endblock %}
 
 {% block body %}
 
-<article class="container">
+<main class="container">
 
-    <div class="show-grid">
+    <header class="page-header">
+        <p class="eyebrow">LE MUSÉE DES INVENTIONS</p>
+        <h1>Découvrir les œuvres</h1>
+        <p>
+            Explorez les inventions, les créations et les projets
+            qui imaginent le monde de demain.
+        </p>
+    </header>
 
-        <img
-            src="{{ asset('uploads/oeuvres/' ~ (oeuvre.photo ?: 'placeholder.svg')) }}"
-            alt="{{ oeuvre.nom }} — {{ oeuvre.description|slice(0, 100) }}"
-        >
+    {# Recherche et filtres #}
+    <form method="get" action="{{ path('app_oeuvre_index') }}" class="filters">
 
         <div>
-
-            <p class="eyebrow">
-                {{ oeuvre.datePublication|date('Y') }}
-                ·
-                {{ oeuvre.typeOeuvre.libelle }}
-            </p>
-
-            <h1>{{ oeuvre.nom }}</h1>
-
-            <p>{{ oeuvre.description }}</p>
-
-            <p>
-                <strong>Créateurs :</strong>
-
-                {% for artiste in oeuvre.artistes %}
-                    <a href="{{ path('app_artiste_show', {id: artiste.id}) }}">
-                        {{ artiste.prenom }} {{ artiste.nom }}
-                    </a>
-                {% else %}
-                    Collectif anonyme
-                {% endfor %}
-            </p>
-
-            <p>
-                <strong>Pays :</strong>
-                {{ oeuvre.pays.nom }}
-            </p>
-
-            <p>
-                <strong>Zone :</strong>
-                {{ oeuvre.zone.nom }}
-            </p>
-
-            {% if oeuvre.nom == 'Poumon urbain régénérant' %}
-                <p class="archive-note">
-                    <strong>Journal de visite :</strong>
-                    première visite scolaire consignée le 14 mai 2007.
-                </p>
-            {% endif %}
-
-            {% if oeuvre.nom == 'Bibliothèque des langues' %}
-                <p class="archive-note">
-                    <strong>Registre d’acquisition :</strong>
-                    entrée dans les collections en 2034.
-                </p>
-            {% endif %}
-
-            {% if oeuvre.nom == 'Agora des futurs' %}
-                <p class="archive-note">
-                    <strong>Dernière validation de la notice :</strong>
-                    2043.
-                </p>
-            {% endif %}
-
-            <a class="btn btn-secondary" href="{{ path('app_casino') }}">
-                Découvrir une autre invention avec la roulette
-            </a>
-
+            <label for="q">Rechercher une œuvre</label>
+            <input
+                type="search"
+                id="q"
+                name="q"
+                value="{{ query }}"
+                placeholder="Nom, description..."
+            >
         </div>
 
-    </div>
+        <div>
+            <label for="type">Type d'œuvre</label>
+            <select id="type" name="type">
+                <option value="">Tous les types</option>
 
-    {% if linked %}
+                {% for type in types %}
+                    <option
+                        value="{{ type.id }}"
+                        {% if selectedType == type.id %}selected{% endif %}
+                    >
+                        {{ type.libelle }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
 
-        <section>
+        <button type="submit" class="btn btn-primary">
+            Rechercher
+        </button>
 
-            <h2>Dans la même salle</h2>
+        <a href="{{ path('app_oeuvre_index') }}" class="btn btn-secondary">
+            Réinitialiser
+        </a>
+
+    </form>
+
+    {# Liste des œuvres #}
+    <section class="oeuvres-section">
+
+        <div class="section-header">
+            <h2>Nos inventions</h2>
+            <p>{{ oeuvres|length }} œuvre(s) affichée(s)</p>
+        </div>
+
+        {% if oeuvres is not empty %}
 
             <div class="grid">
 
-                {% for item in linked %}
+                {% for oeuvre in oeuvres %}
 
                     <article class="card">
 
-                        <img
-                            src="{{ asset('uploads/oeuvres/' ~ (item.photo ?: 'placeholder.svg')) }}"
-                            alt="{{ item.nom }}"
-                        >
+                        <a href="{{ path('app_oeuvre_show', {id: oeuvre.id}) }}">
+
+                            <img
+                                src="{{ asset('uploads/oeuvres/' ~ (oeuvre.photo ?: 'placeholder.svg')) }}"
+                                alt="{{ oeuvre.nom }}"
+                                loading="lazy"
+                            >
+
+                        </a>
 
                         <div class="card-body">
 
+                            <p class="eyebrow">
+                                {% if oeuvre.datePublication %}
+                                    {{ oeuvre.datePublication|date('Y') }}
+                                {% endif %}
+
+                                {% if oeuvre.typeOeuvre %}
+                                    · {{ oeuvre.typeOeuvre.libelle }}
+                                {% endif %}
+                            </p>
+
                             <h3>
-                                <a href="{{ path('app_oeuvre_show', {id: item.id}) }}">
-                                    {{ item.nom }}
+                                <a href="{{ path('app_oeuvre_show', {id: oeuvre.id}) }}">
+                                    {{ oeuvre.nom }}
                                 </a>
                             </h3>
+
+                            <p>
+                                {{ oeuvre.description|slice(0, 130) }}
+                                {% if oeuvre.description|length > 130 %}
+                                    ...
+                                {% endif %}
+                            </p>
+
+                            <a
+                                href="{{ path('app_oeuvre_show', {id: oeuvre.id}) }}"
+                                class="btn btn-secondary"
+                            >
+                                Découvrir l'œuvre
+                            </a>
 
                         </div>
 
@@ -110,10 +122,52 @@
 
             </div>
 
-        </section>
+        {% else %}
+
+            <div class="empty-state">
+                <h3>Aucune œuvre trouvée</h3>
+                <p>
+                    Essayez de modifier votre recherche ou votre filtre.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    {# Pagination #}
+    {% if totalPages > 1 %}
+
+        <nav class="pagination" aria-label="Pagination">
+
+            {% if page > 1 %}
+                <a href="{{ path('app_oeuvre_index', {
+                    q: query,
+                    type: selectedType,
+                    page: page - 1
+                }) }}">
+                    ← Précédent
+                </a>
+            {% endif %}
+
+            <span>
+                Page {{ page }} / {{ totalPages }}
+            </span>
+
+            {% if page < totalPages %}
+                <a href="{{ path('app_oeuvre_index', {
+                    q: query,
+                    type: selectedType,
+                    page: page + 1
+                }) }}">
+                    Suivant →
+                </a>
+            {% endif %}
+
+        </nav>
 
     {% endif %}
 
-</article>
+</main>
 
 {% endblock %}
