@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+{% block title %}Archive Breaker — Défi Capgemini{% endblock %}
+{% block body %}
+<section class="container arcade-page">
+    <p class="eyebrow">Défi Capgemini · Musée 2046</p>
+    <h1>Archive Breaker</h1>
+    <p class="arcade-lead">Les archives se sont emballées et envahissent les collections. Détruis les blocs de données avec la balle d’archive avant qu’elle ne tombe.</p>
+    <div class="arcade-hud" aria-label="État de la partie">
+        <p>Score <strong id="arcade-score">0</strong></p><p>Vies <strong id="arcade-lives">3</strong></p><p>Blocs <strong id="arcade-bricks">45</strong></p>
+    </div>
+    <div class="arcade-board-wrap">
+        <canvas id="archive-breaker" width="900" height="540" tabindex="0" role="img" aria-label="Casse-briques. Utilisez les flèches gauche et droite pour déplacer le plateau, puis Espace pour lancer la balle."></canvas>
+        <p class="arcade-overlay" id="arcade-message">Prêt·e à réparer le musée ?<br><span>Appuie sur Jouer, puis Espace pour lancer la balle.</span></p>
+    </div>
+    <p class="arcade-status" id="arcade-status" role="status" aria-live="polite">La partie n’a pas commencé.</p>
+    <div class="arcade-actions">
+        <button class="btn" id="arcade-start" type="button">Jouer / recommencer</button>
+        <button class="btn btn-secondary" id="arcade-pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <div class="arcade-touch" aria-label="Commandes tactiles">
+        <button class="btn btn-secondary" id="arcade-left" type="button" aria-label="Déplacer le plateau à gauche">← Gauche</button>
+        <button class="btn btn-secondary" id="arcade-launch" type="button">Lancer la balle</button>
+        <button class="btn btn-secondary" id="arcade-right" type="button" aria-label="Déplacer le plateau à droite">Droite →</button>
+    </div>
+    <details class="arcade-help"><summary>Règles et commandes</summary><p>Déplace le plateau avec ← / → ou A / D. Espace lance la balle ou met la partie en pause ; le bouton Pause permet aussi de la reprendre. Sur téléphone, utilise les boutons tactiles. Casse tous les blocs pour restaurer les archives ; tu as trois vies.</p></details>
+</section>
+<script src="{{ asset('js/archive-breaker.js') }}" defer></script>
+{% endblock %}
