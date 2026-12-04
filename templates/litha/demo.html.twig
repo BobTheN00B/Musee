@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Défi Litha Espresso — Musée{% endblock %}
+
+{% block body %}
+<section class="container litha-demo">
+    <p class="eyebrow">Défi Nuit de l’Info · Litha Espresso</p>
+    <h1>Le café se prépare, l’innovation aussi.</h1>
+    <p>Un loader accessible et réutilisable, imaginé aux couleurs de Litha Espresso.</p>
+    <div class="litha-demo__actions">
+        <button class="btn" id="litha-indeterminate" type="button">Lancer le chargement</button>
+        <button class="btn btn-secondary" id="litha-progress" type="button">Simuler une progression</button>
+        <button class="btn btn-secondary" id="litha-stop" type="button">Arrêter</button>
+    </div>
+    <p><code>npm install @musee/litha-espresso-loader</code></p>
+    <p>Package et documentation : <a href="{{ asset('litha/README.md') }}">litha-espresso-loader/README.md</a> (sources dans le dépôt).</p>
+</section>
+<script type="module">
+import { LithaLoader } from '{{ asset('litha/litha-espresso-loader.js') }}';
+const loader = new LithaLoader();
+document.querySelector('#litha-indeterminate').addEventListener('click', () => loader.start());
+document.querySelector('#litha-stop').addEventListener('click', () => loader.stop());
+let timer;
+document.querySelector('#litha-progress').addEventListener('click', () => {
+    clearInterval(timer);
+    let value = 0;
+    loader.start({ progress: value, message: 'Extraction en cours…' });
+    timer = setInterval(() => {
+        value = Math.min(100, value + 5);
+        loader.setProgress(value);
+        if (value === 100) { clearInterval(timer); setTimeout(() => loader.stop(), 600); }
+    }, 180);
+});
+</script>
+{% endblock %}
